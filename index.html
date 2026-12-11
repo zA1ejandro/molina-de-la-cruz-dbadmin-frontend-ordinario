@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Frontend-Ordinario</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Prueba de endpoints rutamaya_db</h1>
+
+  <section>
+    <h2>1. Crear corrida (POST /api/corridas)</h2>
+    <label>nombre_corrida: <input id="e1_nombre" value="Prueba Tokaido"></label><br>
+    <label>fecha_salida: <input id="e1_salida" value="2027-02-01 08:00:00"></label><br>
+    <label>fecha_llegada: <input id="e1_llegada" value="2027-02-01 16:00:00"></label><br>
+    <label>tipoServicio:
+      <select id="e1_tipo">
+        <option>Economico</option>
+        <option>Primera Clase</option>
+        <option>Ejecutivo</option>
+      </select>
+    </label><br>
+    <label>id_ruta: <input id="e1_ruta" type="number" value="1"></label><br>
+    <button onclick="crearCorrida()">Enviar</button>
+    <pre id="res1"></pre>
+  </section>
+
+  <section>
+    <h2>2. Cancelar corrida (PATCH /api/corridas/:id/cancelar)</h2>
+    <label>id_corrida: <input id="e2_id" type="number" value="5"></label><br>
+    <button onclick="cancelarCorrida()">Enviar</button>
+    <pre id="res2"></pre>
+  </section>
+
+  <section>
+    <h2>3. Asignar conductor (POST /api/corridas/:id/asignar-conductor)</h2>
+    <label>id_corrida: <input id="e3_id" type="number" value="4"></label><br>
+    <label>id_conductor: <input id="e3_conductor" type="number" value="5"></label><br>
+    <label>rol:
+      <select id="e3_rol">
+        <option>Titular</option>
+        <option>Relevo</option>
+      </select>
+    </label><br>
+    <button onclick="asignarConductor()">Enviar</button>
+    <pre id="res3"></pre>
+  </section>
+
+  <section>
+    <h2>4. Asignar anden (POST /api/corridas/:id/asignar-anden)</h2>
+    <label>id_corrida: <input id="e4_id" type="number" value="4"></label><br>
+    <label>id_anden: <input id="e4_anden" type="number" value="2"></label><br>
+    <label>hora_inicio_programada: <input id="e4_inicio" value="2027-01-15 09:30:00"></label><br>
+    <label>hora_fin_programada: <input id="e4_fin" value="2027-01-15 10:00:00"></label><br>
+    <button onclick="asignarAnden()">Enviar</button>
+    <pre id="res4"></pre>
+  </section>
+
+  <section>
+    <h2>5. Crear boleto (POST /api/boletos)</h2>
+    <label>nombre_pasajero: <input id="e5_nombre" value="Prueba Uno"></label><br>
+    <label>asiento: <input id="e5_asiento" type="number" value="12"></label><br>
+    <label>orden_origen: <input id="e5_origen" type="number" value="4"></label><br>
+    <label>orden_destino: <input id="e5_destino" type="number" value="5"></label><br>
+    <label>descuento:
+      <select id="e5_descuento">
+        <option>Ninguno</option>
+        <option>Estudiante</option>
+        <option>INAPAM</option>
+        <option>Menor</option>
+        <option>Viaje Redondo</option>
+      </select>
+    </label><br>
+    <label>costo_boleto: <input id="e5_costo" type="number" value="1500"></label><br>
+    <label>id_corrida: <input id="e5_corrida" type="number" value="1"></label><br>
+    <button onclick="crearBoleto()">Enviar</button>
+    <pre id="res5"></pre>
+  </section>
+
+  <section>
+    <h2>6. Cambiar asiento (PATCH /api/boletos/:id/cambiar-asiento)</h2>
+    <label>id_boleto: <input id="e6_id" type="number" value="6"></label><br>
+    <label>asiento: <input id="e6_asiento" type="number" value="22"></label><br>
+    <label>orden_origen (opcional): <input id="e6_origen" type="number"></label><br>
+    <label>orden_destino (opcional): <input id="e6_destino" type="number"></label><br>
+    <button onclick="cambiarAsiento()">Enviar</button>
+    <pre id="res6"></pre>
+  </section>
+
+  <section>
+    <h2>7. Documentar equipaje (POST /api/boletos/:id/equipaje)</h2>
+    <label>id_boleto: <input id="e7_id" type="number" value="1"></label><br>
+    <label>codigo_talon: <input id="e7_talon" value="JP-TKO-0009"></label><br>
+    <label>peso: <input id="e7_peso" type="number" value="10.5"></label><br>
+    <label>descripcion: <input id="e7_descripcion" value="Maleta roja"></label><br>
+    <button onclick="crearEquipaje()">Enviar</button>
+    <pre id="res7"></pre>
+  </section>
+
+  <section>
+    <h2>8. Cambiar estado de equipaje (PATCH /api/equipaje/:id/estado)</h2>
+    <label>id_equipaje: <input id="e8_id" type="number" value="1"></label><br>
+    <label>estado:
+      <select id="e8_estado">
+        <option>Documentado</option>
+        <option>En transito</option>
+        <option>Descargado</option>
+        <option>Entregado</option>
+        <option>Devolucion pendiente</option>
+      </select>
+    </label><br>
+    <label>validado_por_talon: <input id="e8_validado" type="checkbox"></label><br>
+    <label>fecha_entrega (opcional): <input id="e8_fecha" placeholder="2027-01-15 17:00:00"></label><br>
+    <button onclick="cambiarEstadoEquipaje()">Enviar</button>
+    <pre id="res8"></pre>
+  </section>
+  <script src="script.js"></script>
+</body>
+</html>
